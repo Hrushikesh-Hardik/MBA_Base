@@ -17,7 +17,7 @@ type Guest = {id:string;name:string;spoc:string|null;is_panelist:boolean;is_deba
 type Event = {id:string;guest_id:string;stage:string;action:string;note:string|null;actor_email:string;created_at:string};
 const fmt=(v:string|null|undefined)=>v?new Date(v).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
 const completed=(g:Guest)=>stages.filter(s=>g[s.key]).length;
-const status=(g:Guest)=>{const n=completed(g);if(n===5)return 'Journey complete';if(n===0)return 'Not arrived';const last=stages.filter(x=>g[x.key]).at(-1);return `At: ${g.current_location||last?.label||'In progress'}`;};
+const status=(g:Guest)=>{const n=completed(g);if(n===5)return 'Journey complete';if(n===0)return 'Not arrived';const completedStages=stages.filter(x=>g[x.key]);const last=completedStages[completedStages.length-1];return `At: ${g.current_location||last?.label||'In progress'}`;};
 const nextStage=(g:Guest)=>stages.find(x=>!g[x.key])?.label??'All stages complete';
 
 export default function App(){
