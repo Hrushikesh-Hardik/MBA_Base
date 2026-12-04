@@ -36,3 +36,5 @@
 .guest-status .pill.progress{background:#e5f5fb;color:#087da4;}
 .guest-status .pill.pending{background:#f0f2f4;color:#778894;}
 .guest-status .pill.done{background:#e5f7ef;color:#16875e;}
+
+.export-btn{flex:none;border:1px solid #cbdde5;background:#fff;color:#087da4;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap;}.export-btn:hover{background:#eff9fc;border-color:#8bc8dc;}.export-btn:disabled{opacity:.45;cursor:not-allowed;}
