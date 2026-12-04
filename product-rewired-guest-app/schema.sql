@@ -5,6 +5,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.guests (
   id uuid primary key default gen_random_uuid(),
   name text not null,
+  is_walk_in boolean not null default false,
   spoc text,
   is_panelist boolean not null default false,
   is_debate_guest boolean not null default false,
@@ -36,7 +37,8 @@ alter table public.guest_events enable row level security;
 -- All signed-in club members can view and coordinate guests.
 create policy "signed-in members can view guests" on public.guests for select to authenticated using (true);
 create policy "signed-in members can update guests" on public.guests for update to authenticated using (true) with check (true);
+create policy "signed-in members can add guests" on public.guests for insert to authenticated with check (true);
 create policy "signed-in members can view guest activity" on public.guest_events for select to authenticated using (true);
 create policy "signed-in members can add guest activity" on public.guest_events for insert to authenticated with check (true);
-grant select, update on public.guests to authenticated;
+grant select, insert, update on public.guests to authenticated;
 grant select, insert on public.guest_events to authenticated;

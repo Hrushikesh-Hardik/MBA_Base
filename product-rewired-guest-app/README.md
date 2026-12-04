@@ -42,6 +42,7 @@ npm run dev
 
 ## 4. Event-day workflow
 - Search by guest name, company, phone, email, or SPOC.
+- Add an unlisted walk-in guest from the event-day dashboard. Name is required; contact, organisation, designation and SPOC are optional. The new guest is immediately added to the shared directory and marked as having entered the gate.
 - Expand a guest to view their contact and event information.
 - Mark each journey stage complete. The app records the timestamp and signed-in volunteer.
 - If a SPOC is busy, select **Request assistance**. It appears in the shared assistance queue. Another signed-in volunteer can select **I'll assist** to take ownership.
@@ -76,3 +77,7 @@ Debate guest contact details are transcribed from the supplied tentative list. B
 
 For a fresh database, run the updated `schema.sql` and `seed_guests.sql`.
 For a database created using the earlier version, run `update_existing_database.sql`, then run the updated `seed_guests.sql`. The seed reuses the previous directory's UUIDs for retained guests and upserts those rows, preserving their journey timestamps and activity history.
+
+
+## Walk-in guest support (existing database)
+If you are using the already-created Supabase database, run `add_walkin_guest_support.sql` once in the Supabase SQL Editor before deploying this version. It adds the walk-in marker and grants signed-in club members permission to insert guest records. No existing guest records are changed.
