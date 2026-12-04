@@ -29,3 +29,10 @@
 .guest-status{min-width:0;max-width:100%;}
 .guest-status .pill{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.25;padding:5px 7px;}
 @media(max-width:600px){.guest-main{min-width:0;}.guest-status{width:104px;min-width:104px;flex:0 0 104px;}.guest-status .pill{font-size:8px;white-space:normal;overflow-wrap:break-word;}.guest-status .progress{width:100%;}.guest-status small{white-space:normal;line-height:1.25;}}
+
+/* Explicit pill box metrics prevent status text from being vertically clipped at any viewport/zoom. */
+.guest-status{overflow:visible;}
+.guest-status .pill{display:inline-flex;align-items:center;justify-content:flex-start;box-sizing:border-box;height:auto;min-height:26px;padding:6px 10px;line-height:1.4;overflow:visible;vertical-align:middle;}
+.guest-status .pill.progress{background:#e5f5fb;color:#087da4;}
+.guest-status .pill.pending{background:#f0f2f4;color:#778894;}
+.guest-status .pill.done{background:#e5f7ef;color:#16875e;}
