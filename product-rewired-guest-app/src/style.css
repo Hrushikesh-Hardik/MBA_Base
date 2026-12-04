@@ -7,3 +7,14 @@
 .tag.debate{background:#e9e5ff;color:#5944a6;border:1px solid #d6ceff}
 
 .walkin-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 19px;margin:18px 0 14px;background:#eef9fc;border:1px solid #d5eef6;border-radius:12px}.walkin-tools b,.walkin-form-head b{font-size:13px;color:#173246}.walkin-tools p,.walkin-form-head p{font-size:10px;color:#6e8491;margin:5px 0 0}.walkin-tools .primary,.walkin-actions .primary{display:flex;align-items:center;justify-content:center;gap:8px}.walkin-form{background:#fff;border:1px solid #dce7ec;border-radius:12px;padding:19px;margin:0 0 18px;box-shadow:0 5px 18px #1231}.walkin-form-head{margin-bottom:15px}.walkin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.walkin-grid label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:700;color:#536b79}.walkin-grid input{width:100%;border:1px solid #dbe5eb;border-radius:8px;padding:10px;font:inherit;font-weight:400;outline-color:#00a9df}.walkin-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}.walkin-actions button{padding:10px 14px}@media(max-width:700px){.walkin-tools{align-items:flex-start;flex-direction:column}.walkin-grid{grid-template-columns:1fr 1fr}}@media(max-width:420px){.walkin-grid{grid-template-columns:1fr}.walkin-actions{flex-direction:column-reverse}.walkin-actions button{width:100%}}
+
+/* Guest progress: keep the status, bar and count aligned and readable. */
+.guest-status{width:150px;min-width:150px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
+.guest-status .pill{max-width:100%;white-space:nowrap;line-height:1.2;}
+.guest-status .progress{width:100%;margin:5px 0 3px;}
+.guest-status small{display:block;line-height:1.2;white-space:nowrap;}
+.notice{align-items:center;gap:12px;}
+.notice-actions{display:flex;align-items:center;gap:10px;flex:none;}
+.notice-actions button{border:0;background:transparent;color:#789;padding:4px;display:inline-flex;align-items:center;}
+.notice-actions .undo-btn{background:#007fa8;color:#fff;border-radius:7px;padding:7px 12px;font-size:11px;font-weight:700;}
+@media(max-width:600px){.guest-status{width:94px;min-width:94px;}}
